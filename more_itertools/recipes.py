@@ -512,9 +512,7 @@ def unique_justseen(iterable, key=None):
     ['A', 'B', 'C', 'A', 'D']
 
     """
-    # Unified code path: groupby yields (key_value, group) pairs;
-    # extract the representative element via itemgetter(0).
-    return map(itemgetter(0), groupby(iterable, key))
+    return (next(g) for _, g in groupby(iterable, key))
 
 
 def unique(iterable, key=None, reverse=False):

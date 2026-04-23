@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: more-itertools/more-itertools
+- Local repo: /tmp/bugbash_gen-case__more-itertools__unified-dedup-path__logic-algorithm__e5e0dfa0_gpt-5.4_2zhuowhk/repo  (read & edit files here)
+- Docker container: bugbash-b4af4f86  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Deduplication with custom comparison returns lowercased/transformed values instead of originals
+
+Hi, I just upgraded to the latest version and noticed something strange. When I use the deduplication helpers with a custom comparison (like case-insensitive matching), the results now come back transformed instead of preserving the original casing.
+
+For example, I have a list of product codes like `['AB', 'BB', 'Cc', 'AD']` and I want to remove consecutive duplicates ignoring case. Before the upgrade, I'd get back the original codes with their original casing. Now I'm getting back all-lowercase versions of the codes instead.
+
+Similarly, when I try to get sorted unique values with case-insensitive comparison, I used to get the first-seen version of each value preserving its original form. Now everything comes back lowered/folded.
+
+This is breaking my data pipeline because downstream systems expect the original casing of the input data. I'm feeding CSV data through a dedup step and the output file now has all the identifiers lowercased, which causes key mismatches when joining with other tables.
+
+I'm running Python 3.12 on Ubuntu 22.04. I wonder if maybe there was a change in how Python's groupby works across versions, or maybe some dependency got updated? I haven't changed anything else in my environment.
+
+Would appreciate any help - this is blocking our nightly ETL job.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-b4af4f86 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__more-itertools__unified-dedup-path__logic-algorithm__e5e0dfa0_gpt-5.4_2zhuowhk/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-b4af4f86 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__more-itertools__unified-dedup-path__logic-algorithm__e5e0dfa0_gpt-5.4_2zhuowhk/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__more-itertools__unified-dedup-path__logic-algorithm__e5e0dfa0_gpt-5.4_2zhuowhk/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-b4af4f86 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__more-itertools__unified-dedup-path__logic-algorithm__e5e0dfa0_gpt-5.4_2zhuowhk/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
